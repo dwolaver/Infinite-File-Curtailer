@@ -5,6 +5,7 @@
 - [x] 1.1 Add `ROADMAP.md` with the text in design.md; verify it matches that text exactly, and that it lists twelve changes whose dependencies all point to earlier entries
 - [x] 1.2 Add a `tasks` rule to `openspec/config.yaml` requiring a tracked task that updates the change's `ROADMAP.md` entry, or says that the change isn't on the roadmap; verify `openspec instructions tasks` returns the new rule and the existing ones
 - [x] 1.3 Check license compliance; verify `git diff --name-status master` shows no modified or deleted original file
+- [x] 1.4 Update this change's `ROADMAP.md` entry: none, because this change creates the roadmap and isn't on it; verify `ROADMAP.md` has no `add-roadmap` entry
 
 ## 2. Pull request
 
