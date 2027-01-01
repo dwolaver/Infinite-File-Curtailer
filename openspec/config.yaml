@@ -18,6 +18,18 @@ schema: spec-driven
 #       - Always state what is out of scope
 #     tasks:
 #       - Break tasks into chunks of max 2 hours
+rules:
+  tasks:
+    - >-
+      In the Workflow follow-up section, use this normal flow: after apply, the
+      repository owner reviews the pull request; any changes are made before
+      archive, in the active change; archive on the same branch as the last
+      step; the repository owner then squash merges once the required checks
+      pass, so that the code, spec and archive land as one commit on master.
+    - >-
+      Depart from that flow only when a change has work that can only happen
+      after merge. State the reason in the Workflow follow-up section, and add
+      the merge-before-archive label to its pull request.
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
