@@ -30,6 +30,10 @@ rules:
       Depart from that flow only when a change has work that can only happen
       after merge. State the reason in the Workflow follow-up section, and add
       the merge-before-archive label to its pull request.
+    - >-
+      Include a tracked task that updates the change's entry in ROADMAP.md: set
+      its status to Done, and correct its scope or dependencies if they changed.
+      If the change isn't on the roadmap, the task says so.
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
