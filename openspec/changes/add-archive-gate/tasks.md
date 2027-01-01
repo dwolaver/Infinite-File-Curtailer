@@ -12,10 +12,10 @@
 
 ## 3. Pull request verification
 
-- [ ] 3.1 Open a pull request against `master` on dwolaver/Infinite-File-Curtailer; verify `archive-check` runs and fails, naming this change's files
-- [ ] 3.2 Add `archive-check` to the required status checks in the "Default Branch Rules" ruleset; verify the existing rules are unchanged, `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists the check, and the pull request's merge state is `BLOCKED`
-- [ ] 3.3 Add the label to the pull request; verify `archive-check` re-runs without a new commit and passes
-- [ ] 3.4 Remove the label; verify `archive-check` re-runs and fails, and the merge state returns to `BLOCKED`
+- [x] 3.1 Open a pull request against `master` on dwolaver/Infinite-File-Curtailer; verify `archive-check` runs and fails, naming this change's files
+- [x] 3.2 Add `archive-check` to the required status checks in the "Default Branch Rules" ruleset; verify the existing rules are unchanged, `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists the check, and the pull request's merge state is `BLOCKED`
+- [x] 3.3 Add the label to the pull request; verify `archive-check` re-runs without a new commit and passes
+- [x] 3.4 Remove the label; verify `archive-check` re-runs and fails, and the merge state returns to `BLOCKED`
 
 ## Workflow follow-up
 
