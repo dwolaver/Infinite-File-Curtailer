@@ -8,7 +8,7 @@
 
 ## 2. Pull request
 
-- [ ] 2.1 Open a pull request against `master` on dwolaver/Infinite-File-Curtailer; verify `archive-check` runs and fails only because this change is still active, and that the tables display correctly on GitHub
+- [x] 2.1 Open a pull request against `master` on dwolaver/Infinite-File-Curtailer; verify `archive-check` runs and fails only because this change is still active, and that the tables display correctly on GitHub
 
 ## Workflow follow-up
 
