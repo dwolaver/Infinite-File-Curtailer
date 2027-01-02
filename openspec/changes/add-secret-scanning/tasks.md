@@ -22,6 +22,7 @@
 
 ## Workflow follow-up
 
-- The repository owner reviews the pull request. Any changes are made before archive, in the active change.
+- The pull request was opened with the proposal alone, and the implementation was pushed to it after the repository owner approved the proposal.
+- The repository owner reviews the implementation on the same pull request. Any changes are made before archive, in the active change.
 - Archive the change on this branch as the last step, which should turn `archive-check` green.
 - The repository owner squash merges once the required checks pass, so that the code, spec and archive land as one commit on `master`.
