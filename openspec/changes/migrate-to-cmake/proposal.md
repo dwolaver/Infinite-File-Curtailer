@@ -14,7 +14,7 @@ This is item 3 on the roadmap. The project layout and test suite that come next 
 - Install `LICENSE` and `NOTICE` with the program.
 - Stop treating compiler warnings as errors in a normal build, so that a newer compiler can't break it. CI still does.
 - Add a check, `build`, that compiles, installs and runs curtail on every pull request. Require it in the "Default Branch Rules" ruleset after it first passes.
-- Update the build instructions in `README.md`, and ignore the CMake build directory in `.gitignore`.
+- Update the build instructions in `README.md`, document the flags for linking to the library, and ignore the CMake build directory in `.gitignore`.
 
 Out of scope:
 - Any change to the C source, or to where it is in the repository (`adopt-standard-layout`).

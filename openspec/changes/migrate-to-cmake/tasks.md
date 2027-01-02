@@ -6,13 +6,13 @@ Build and test in containers, and run the program on a filesystem that supports 
 
 - [ ] 1.1 Add `CMakeLists.txt` and `src/CMakeLists.txt` as described in design.md, with the original copyright header and the change notice; verify that they configure, build and install on Ubuntu 22.04 and 24.04 with warnings as errors
 - [ ] 1.2 Compare the result with the autotools build on both systems; verify that the installed files, soname, exported library functions and needed libraries differ only as listed in design.md, and keep the output for the pull request
-- [ ] 1.3 Check the library from both sides; verify that a small application builds and runs with the shared and the static library, and that one built against the autotools library runs with the CMake library without being rebuilt
+- [ ] 1.3 Check the library from both sides; verify that a small application builds and runs with the shared library using `-lcurtail` and the static library using `-lcurtail -pthread`, including on a system with glibc before 2.34, and that one built against the autotools library runs with the CMake library without being rebuilt
 - [ ] 1.4 Check the build options; verify that the default build uses `-O2 -g`, a debug build type and another prefix are respected, a warning doesn't fail a default build, a 32-bit build uses 64-bit file offsets, and a CMake version before 3.22 is refused with a message that states the required version
 
 ## 2. Remove autotools
 
 - [ ] 2.1 Delete `configure.ac`, `Makefile.am` and `src/Makefile.am`, and replace the autotools section of `.gitignore` with the CMake build directory, adding the change notice; verify that `git status` is clean after a build, and that no reference to autotools remains outside `openspec/` and the roadmap
-- [ ] 2.2 Update the build and install instructions in `README.md`; verify that they work exactly as written in a clean Ubuntu 22.04 container
+- [ ] 2.2 Update the build and install instructions in `README.md`, and give the link flags for the shared and static library in its library section; verify that the instructions and flags work exactly as written in a clean Ubuntu 22.04 container
 
 ## 3. Required check
 

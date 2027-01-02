@@ -50,6 +50,8 @@ Every point marked "tested" comes from a prototype that was built next to the au
 
 - **Link the thread library explicitly.** The library uses threads, but the current build never says so. That only works where threads are part of the C library, as on glibc 2.34 and later.
 
+  The shared library then brings in the thread library itself. A static library can't, so an application that links to it has to add `-pthread` on older systems. Tested with GCC on Ubuntu 20.04 (glibc 2.31): `-lcurtail` alone fails for the static library and works for the shared one. `README.md` will give `-pthread` for the static library on every system, because it does no harm where it isn't needed.
+
 - **Library version `0.0.0` with soname version `0`,** which is what libtool produces now. It is separate from the project version, 1.0.
 
 - **Use CMake's standard install directories.** These give `lib` on Debian and Ubuntu with the default prefix, and `lib64` on some other distributions, where autotools always used `lib`. Following the distribution is the normal behavior for CMake projects, and `-DCMAKE_INSTALL_LIBDIR=lib` restores the old location. The license files go in `share/doc/curtail`.

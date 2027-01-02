@@ -66,10 +66,19 @@ An installation SHALL contain the `curtail` program, the `curtail.h` header, and
 - **WHEN** the user chooses another prefix
 - **THEN** every file is installed under that prefix
 
-#### Scenario: Application links to the library
+### Requirement: Link applications to the library
 
-- **WHEN** an application includes `curtail.h` and is linked with `-lcurtail`
-- **THEN** it builds and runs with either form of the library
+An application that includes `curtail.h` SHALL build and run with either form of the library, using the flags documented in `README.md`: `-lcurtail` for the shared library, and `-lcurtail -pthread` for the static library.
+
+#### Scenario: Shared library
+
+- **WHEN** an application is linked to the shared library with `-lcurtail`
+- **THEN** it builds and runs
+
+#### Scenario: Static library
+
+- **WHEN** an application is linked to the static library with `-lcurtail -pthread`
+- **THEN** it builds and runs, including on systems where threads are separate from the C library
 
 ### Requirement: Keep the shared library compatible
 
