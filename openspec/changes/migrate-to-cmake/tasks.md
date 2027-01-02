@@ -25,8 +25,8 @@ Build and test in containers, and run the program on a filesystem that supports 
 - [x] 4.1 Update `ROADMAP.md`: set `migrate-to-cmake` to Done, add hiding the library's internal functions to `fix-library-lifecycle`, and add the `pkg-config` and CMake package files and a single version number to `add-release-procedure`; verify that no other entry changes
 - [x] 4.2 Check license compliance: each original file this change modifies has exactly one change notice, in the form the License section of `CONTRIBUTING.md` gives; both CMake files have the original header and the notice; and `LICENSE`, `NOTICE` and every original copyright header that remains are unchanged; verify with the command in that section, including its `D` entries
 - [x] 4.3 Verify that no C source or header file differs from `master`
-- [ ] 4.4 Push the implementation to the pull request that holds this proposal, and update its description with the comparison from 1.2; verify that `build` and `secret-scan` pass, and that `archive-check` fails only because this change is still active
-- [ ] 4.5 Add `build` to the required status checks in the "Default Branch Rules" ruleset; verify that `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists all three checks and that the other rules are unchanged
+- [x] 4.4 Push the implementation to the pull request that holds this proposal, and update its description with the comparison from 1.2; verify that `build` and `secret-scan` pass, and that `archive-check` fails only because this change is still active
+- [x] 4.5 Add `build` to the required status checks in the "Default Branch Rules" ruleset; verify that `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists all three checks and that the other rules are unchanged
 
 ## Workflow follow-up
 
