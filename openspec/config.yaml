@@ -21,8 +21,10 @@ schema: spec-driven
 rules:
   tasks:
     - >-
-      In the Workflow follow-up section, use this normal flow: after apply, the
-      repository owner reviews the pull request; any changes are made before
+      In the Workflow follow-up section, use this normal flow: a pull request is
+      opened with the proposal alone, and the implementation is pushed to it
+      after the proposal is approved; after apply, the repository owner reviews
+      the implementation on the same pull request; any changes are made before
       archive, in the active change; archive on the same branch as the last
       step; the repository owner then squash merges once the required checks
       pass, so that the code, spec and archive land as one commit on master.

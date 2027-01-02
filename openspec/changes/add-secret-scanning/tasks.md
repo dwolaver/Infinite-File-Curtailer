@@ -2,21 +2,21 @@
 
 ## 1. Required check
 
-- [ ] 1.1 Add `.github/workflows/secret-scan.yml` as described in design.md; verify it parses as YAML, and that its scripts, run locally in a scratch clone with a generated fake token, give the specified result for no secret, an added secret, an added and removed secret, a secret in a merge commit, a secret on an unrelated branch, a shallow checkout, each documented way of allowing a false positive before and after a squash merge, and a wrong hash, without printing the token
+- [x] 1.1 Add `.github/workflows/secret-scan.yml` as described in design.md; verify it parses as YAML, and that its scripts, run locally in a scratch clone with a generated fake token, give the specified result for no secret, an added secret, an added and removed secret, a secret in a merge commit, a secret on an unrelated branch, a shallow checkout, each documented way of allowing a false positive before and after a squash merge, and a wrong hash, without printing the token
 
 ## 2. Local hook
 
-- [ ] 2.1 Add `.pre-commit-config.yaml` with the pinned Gitleaks hook; verify in a scratch clone that it stops a commit with a fake token, redacts it, and allows a clean commit
-- [ ] 2.2 Document the check, the hook and how to handle a finding in `CONTRIBUTING.md`; verify the documented install commands work as written in a scratch clone
+- [x] 2.1 Add `.pre-commit-config.yaml` with the pinned Gitleaks hook; verify in a scratch clone that it stops a commit with a fake token, redacts it, and allows a clean commit
+- [x] 2.2 Document the check, the hook and how to handle a finding in `CONTRIBUTING.md`; verify the documented install commands work as written in a scratch clone
 
 ## 3. Change workflow
 
-- [ ] 3.1 Update the change workflow in `CONTRIBUTING.md` and the first `tasks` rule in `openspec/config.yaml`, so that a pull request is opened with the proposal alone and the implementation is pushed to it after approval; verify the two describe the same steps, and that `openspec instructions tasks` returns the updated rule
+- [x] 3.1 Update the change workflow in `CONTRIBUTING.md` and the first `tasks` rule in `openspec/config.yaml`, so that a pull request is opened with the proposal alone and the implementation is pushed to it after approval; verify the two describe the same steps, and that `openspec instructions tasks` returns the updated rule
 
 ## 4. Pull request and ruleset
 
-- [ ] 4.1 Update `ROADMAP.md`: set `add-secret-scanning` to Done, and correct its entry to include the local hook; verify no other entry changes
-- [ ] 4.2 Check license compliance: each original file this change modifies has exactly one change notice, in the form the License section of `CONTRIBUTING.md` gives, and `LICENSE`, `NOTICE` and every original copyright header are unchanged; verify with the command in that section
+- [x] 4.1 Update `ROADMAP.md`: set `add-secret-scanning` to Done, and correct its entry to include the local hook; verify no other entry changes
+- [x] 4.2 Check license compliance: each original file this change modifies has exactly one change notice, in the form the License section of `CONTRIBUTING.md` gives, and `LICENSE`, `NOTICE` and every original copyright header are unchanged; verify with the command in that section
 - [ ] 4.3 Push the implementation to the pull request that holds this proposal, and update its description; verify `secret-scan` runs and passes, and that `archive-check` fails only because this change is still active
 - [ ] 4.4 Add `secret-scan` to the required status checks in the "Default Branch Rules" ruleset; verify `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists both checks and that the other rules are unchanged
 
