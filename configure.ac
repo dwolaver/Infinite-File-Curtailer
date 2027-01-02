@@ -16,7 +16,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-AC_INIT([curtail], [1.0], [David_Wolaver@cable.comcast.com])
+# Modified by dwolaver. See the git history for changes.
+
+AC_INIT([curtail], [1.0], [https://github.com/dwolaver/Infinite-File-Curtailer/issues])
 AM_INIT_AUTOMAKE([foreign])
 AM_PROG_AR
 LT_INIT
