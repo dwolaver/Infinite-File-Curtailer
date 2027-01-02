@@ -15,7 +15,7 @@
 
 - [x] 3.1 Update `ROADMAP.md`: set `establish-license-compliance` to Done, and add to `migrate-to-cmake` that installing includes `LICENSE` and `NOTICE`; verify no other entry changes
 - [x] 3.2 Check license compliance against `1d7b1b9`; verify every modified original file has exactly one change notice, `LICENSE` and `NOTICE` are unchanged, and every original copyright header is unchanged
-- [ ] 3.3 Open a pull request against `master` on dwolaver/Infinite-File-Curtailer; verify `archive-check` runs and fails only because this change is still active
+- [x] 3.3 Open a pull request against `master` on dwolaver/Infinite-File-Curtailer; verify `archive-check` runs and fails only because this change is still active
 
 ## Workflow follow-up
 
