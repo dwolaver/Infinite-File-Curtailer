@@ -70,6 +70,14 @@ To use the static library, also add `-pthread`, which systems with glibc before 
 gcc my_app.c -o my_app -static -lcurtail -pthread
 ```
 
+If you installed curtail in another location, the compiler and the system need to be told where it is. For the shared library, use this command, without `ldconfig`:
+
+```
+gcc my_app.c -o my_app -I<directory>/include -L<directory>/lib -Wl,-rpath,<directory>/lib -lcurtail
+```
+
+For the static library, add only the `-I` and `-L` options to its command. Some distributions use `lib64` instead of `lib`.
+
 ## Logrotate comparision
 
 Curtail is not intended to be a replacement for logrotate.  They are fundamentally different.  Some of the notable differences are below:
