@@ -17,8 +17,8 @@
 
 - [x] 4.1 Update `ROADMAP.md`: set `add-secret-scanning` to Done, and correct its entry to include the local hook; verify no other entry changes
 - [x] 4.2 Check license compliance: each original file this change modifies has exactly one change notice, in the form the License section of `CONTRIBUTING.md` gives, and `LICENSE`, `NOTICE` and every original copyright header are unchanged; verify with the command in that section
-- [ ] 4.3 Push the implementation to the pull request that holds this proposal, and update its description; verify `secret-scan` runs and passes, and that `archive-check` fails only because this change is still active
-- [ ] 4.4 Add `secret-scan` to the required status checks in the "Default Branch Rules" ruleset; verify `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists both checks and that the other rules are unchanged
+- [x] 4.3 Push the implementation to the pull request that holds this proposal, and update its description; verify `secret-scan` runs and passes, and that `archive-check` fails only because this change is still active
+- [x] 4.4 Add `secret-scan` to the required status checks in the "Default Branch Rules" ruleset; verify `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists both checks and that the other rules are unchanged
 
 ## Workflow follow-up
 
