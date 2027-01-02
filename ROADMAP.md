@@ -11,8 +11,8 @@ Status is Planned or Done.
 | 1 | `establish-license-compliance` | A standard change notice for modified original files, the missing notice in `CONTRIBUTING.md`, a proposal rule that checks for it, and current contact details | - | Done |
 | 2 | `add-secret-scanning` | A Gitleaks check required on every pull request, covering the full history, and an optional local commit hook | - | Done |
 | 3 | `migrate-to-cmake` | CMake in place of autotools, installing `LICENSE` and `NOTICE` with the program, and a build check required on every pull request | 1 | Done |
-| 4 | `adopt-standard-layout` | A standard project structure, with public headers, library, program and tests in separate directories | 3 | Planned |
-| 5 | `add-test-suite` | Unit tests and end-to-end tests for current working behavior, required on every pull request | 3, 4 | Planned |
+| 4 | `adopt-standard-layout` | A standard project structure, with public headers, library, program and the code they share in separate directories | 3 | Done |
+| 5 | `add-test-suite` | Unit tests and end-to-end tests for current working behavior, in a new `tests/` directory, required on every pull request | 3, 4 | Planned |
 
 ## Fixes
 

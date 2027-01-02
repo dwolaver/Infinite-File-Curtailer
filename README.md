@@ -43,7 +43,7 @@ cmake -B build
 cmake --build build
 ```
 
-The program is then at `build/src/curtail`. To install it in the local system, run the following additional command:
+The program is then at `build/bin/curtail`. To install it in the local system, run the following additional command:
 
 ```
 sudo cmake --install build

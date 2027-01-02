@@ -25,13 +25,17 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 add_compile_definitions(_REENTRANT _GNU_SOURCE _FILE_OFFSET_BITS=64)
 add_compile_options(-Wall)
+include_directories("${PROJECT_SOURCE_DIR}/include" common)
 
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
 
-add_executable(curtail crtl_main.c crtl_common.c crtl_file_io.c)
+set(COMMON_SOURCES common/crtl_common.c common/crtl_file_io.c)
 
-set(LIBRARY_SOURCES crtl_lib.c crtl_common.c crtl_file_io.c)
+add_executable(curtail cli/crtl_main.c ${COMMON_SOURCES})
+set_target_properties(curtail PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+
+set(LIBRARY_SOURCES lib/crtl_lib.c ${COMMON_SOURCES})
 add_library(curtail_shared SHARED ${LIBRARY_SOURCES})
 add_library(curtail_static STATIC ${LIBRARY_SOURCES})
 set_target_properties(curtail_shared curtail_static PROPERTIES OUTPUT_NAME curtail)
@@ -43,4 +47,4 @@ target_link_libraries(curtail_static PRIVATE Threads::Threads)
 set_target_properties(curtail_shared PROPERTIES VERSION 0.0.0 SOVERSION 0)
 
 install(TARGETS curtail curtail_shared curtail_static)
-install(FILES curtail.h DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+install(FILES "${PROJECT_SOURCE_DIR}/include/curtail.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
