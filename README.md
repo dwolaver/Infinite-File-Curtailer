@@ -30,35 +30,53 @@ A typical usage scenario is to capture the output of a program in a file.  Using
 
 ## Build instructions
 
-Curtail uses autotools (must be installed on the local system).  If not already installed, install the tools using the following commands with the appropriate package manager (apt, yum, etc) for your system:
+Curtail needs a C compiler, make, and CMake 3.22 or later. On Ubuntu 22.04 or later, install them with:
 
 ```
-sudo apt install libtool
-sudo apt install automake
-sudo apt install autoconf
+sudo apt install gcc make cmake
 ```
 
-To build curtail locally, please run the following commands from the base dir of the project:
+To build curtail, run the following commands from the base dir of the project:
 
 ```
-libtoolize
-aclocal
-autoheader
-autoconf
-automake --add-missing
-./configure
-make
+cmake -B build
+cmake --build build
 ```
 
-To install in the local system, run the following additional command with appropriate priviledges:
+The program is then at `build/src/curtail`. To install it in the local system, run the following additional command:
 
 ```
-sudo make install
+sudo cmake --install build
 ```
+
+Everything is installed under `/usr/local`. To use another location, add `-DCMAKE_INSTALL_PREFIX=<directory>` to the first `cmake` command.
 
 ## Library usage
 
 Curtail can also be integrated directly into an application instead of used on the command line.  Include the file curtail.h and link the application with -lcurtail.  After successfully calling crtl_init, the program's stdout will be directed to the specified file until crtl_term is called.
+
+The library is installed in shared and static form. To use the shared library:
+
+```
+sudo ldconfig
+gcc my_app.c -o my_app -lcurtail
+```
+
+`ldconfig` is needed once after installing, so that the system finds the new library.
+
+To use the static library, also add `-pthread`, which systems with glibc before 2.34 need:
+
+```
+gcc my_app.c -o my_app -static -lcurtail -pthread
+```
+
+If you installed curtail in another location, the compiler and the system need to be told where it is. For the shared library, use this command, without `ldconfig`:
+
+```
+gcc my_app.c -o my_app -I<directory>/include -L<directory>/lib -Wl,-rpath,<directory>/lib -lcurtail
+```
+
+For the static library, add only the `-I` and `-L` options to its command. Some distributions use `lib64` instead of `lib`.
 
 ## Logrotate comparision
 
