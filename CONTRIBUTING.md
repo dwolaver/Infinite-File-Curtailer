@@ -22,6 +22,13 @@ The `archive-check` check must pass before a pull request can be merged. It fail
 
 If a change has work that can only happen after merge, add the `merge-before-archive` label to its pull request. The label passes `archive-check` only. Archive the change in a later pull request.
 
+The `build` check must pass too. It builds curtail on Ubuntu 22.04 and 24.04, installs it, and runs the installed program. Compiler warnings fail this check, although they don't fail a normal build. To see them as errors on your machine, build with:
+
+```
+cmake -B build -DCMAKE_C_FLAGS=-Werror
+cmake --build build
+```
+
 ### Secrets
 
 Never commit a password, key or token. The `secret-scan` check runs [Gitleaks](https://github.com/gitleaks/gitleaks) on every pull request, and must pass before it can be merged. It covers every commit, including ones whose content was removed later.

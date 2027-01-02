@@ -1,0 +1,71 @@
+name: Build
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-on:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22.04 has CMake 3.22, the oldest version that curtail supports.
+        image: ["ubuntu:22.04", "ubuntu:24.04"]
+    container: ${{ matrix.image }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends gcc libc6-dev make cmake
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          cmake -B build -DCMAKE_C_FLAGS=-Werror
+          cmake --build build
+      - name: Install
+        run: |
+          DESTDIR="$PWD/build/stage" cmake --install build
+          cat > build/expected <<'EOF'
+          bin/curtail
+          include/curtail.h
+          lib/libcurtail.a
+          lib/libcurtail.so
+          lib/libcurtail.so.0
+          lib/libcurtail.so.0.0.0
+          share/doc/curtail/LICENSE
+          share/doc/curtail/NOTICE
+          EOF
+          (cd build/stage/usr/local && find . ! -type d -printf '%P\n' | LC_ALL=C sort) > build/installed
+          diff build/expected build/installed
+          cmp LICENSE build/stage/usr/local/share/doc/curtail/LICENSE
+          cmp NOTICE build/stage/usr/local/share/doc/curtail/NOTICE
+      - name: Run
+        run: |
+          # Runs in the workspace because /tmp may not support trimming.
+          seq 1 100000 | build/stage/usr/local/bin/curtail -s 64K build/output.txt
+          size=$(stat -c %s build/output.txt)
+          last=$(tail -n 1 build/output.txt)
+          echo "The file has $size bytes and ends with line $last."
+          [ "$size" -le 65536 ]
+          [ "$last" = "100000" ]
+
+  # The "Default Branch Rules" ruleset requires this job by name. It always
+  # runs, because GitHub counts a skipped job as passing.
+  build:
+    needs: build-on
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every build passed
+        env:
+          RESULT: ${{ needs.build-on.result }}
+        run: |
+          echo "Result of the builds: $RESULT"
+          [ "$RESULT" = "success" ]

@@ -18,20 +18,17 @@
 
 # Modified by dwolaver. See the git history for changes.
 
-AC_INIT([curtail], [1.0], [https://github.com/dwolaver/Infinite-File-Curtailer/issues])
-AM_INIT_AUTOMAKE([foreign])
-AM_PROG_AR
-LT_INIT
+cmake_minimum_required(VERSION 3.22)
 
-AC_PROG_CC
+project(curtail VERSION 1.0 LANGUAGES C)
 
-CFLAGS+=" -std=c11 -fPIC -D_REENTRANT -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -Wall -Werror -rdynamic"
+# CMake doesn't optimize unless a build type is chosen.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build type" FORCE)
+endif()
 
-AC_CONFIG_MACRO_DIRS([m4])
-AC_CONFIG_HEADERS([config.h])
-AC_CONFIG_FILES([
- Makefile
- src/Makefile
-])
+include(GNUInstallDirs)
 
-AC_OUTPUT
+add_subdirectory(src)
+
+install(FILES LICENSE NOTICE DESTINATION "${CMAKE_INSTALL_DOCDIR}")
