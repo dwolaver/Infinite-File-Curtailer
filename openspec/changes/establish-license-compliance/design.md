@@ -4,13 +4,15 @@
 
 See proposal.md for the motivation, and specs/ for the requirements.
 
-"Original" means a file as it was at commit `1d7b1b9`, the last commit before this repository's own changes. That commit is an ancestor of `master`, so the modified original files can be listed at any time:
+"Original" means a file as it was at commit `1d7b1b9`, the last commit before this repository's own changes. That commit is an ancestor of `master`, so the original files that were modified, moved or removed can be listed at any time:
 
 ```
-git diff -M --name-status --diff-filter=MR 1d7b1b9
+git diff -M --name-status --diff-filter=MRD 1d7b1b9
 ```
 
-Today that lists only `CONTRIBUTING.md`. This change adds `README.md`, `configure.ac` and `src/crtl_main.c`. GitHub issues are currently turned off for the repository.
+Deletions are included because git reports a file that was moved and heavily changed as a deletion and an addition. Each `D` entry has to be checked by hand for content that now lives elsewhere. Lowering git's similarity threshold instead would only move the point where it misses files.
+
+Before this change, that lists only `CONTRIBUTING.md`. This change adds `README.md`, `configure.ac` and `src/crtl_main.c`. GitHub issues are currently turned off for the repository.
 
 ## Goals / Non-Goals
 

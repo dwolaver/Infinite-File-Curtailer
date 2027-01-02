@@ -41,11 +41,15 @@ Modified by dwolaver. See the git history for changes.
 | Build files | In a `#` comment, directly after the copyright header |
 | Markdown | In italics, directly under the title |
 
-To list the original files that have been modified:
+To list the original files that have been modified, moved or removed:
 
 ```
-git diff -M --name-status --diff-filter=MR 1d7b1b9
+git diff -M --name-status --diff-filter=MRD 1d7b1b9
 ```
+
+- `M`, or `R` with a number below 100: the file was modified, so it needs the notice.
+- `R100`: the file was only moved, so it needs no notice.
+- `D`: the file was removed, or it was moved and changed too much for git to match it. If any of its content is now in another file, that file needs both the original header and the notice.
 
 ### More information
 

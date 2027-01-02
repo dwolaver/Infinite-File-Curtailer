@@ -34,6 +34,11 @@ Every original file whose content differs from the original version SHALL carry 
 - **WHEN** a change modifies an original file that already has the notice
 - **THEN** one notice remains, and no second one is added
 
+#### Scenario: Content moved to another file
+
+- **WHEN** a change moves content from an original file into another file and modifies it, however much
+- **THEN** the file that now holds the content carries the original copyright header, if there was one, and the change notice
+
 #### Scenario: File added after the original version
 
 - **WHEN** a change adds a file that is not derived from an original file
