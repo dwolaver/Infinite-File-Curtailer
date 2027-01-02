@@ -9,12 +9,16 @@
 - [ ] 2.1 Add `.pre-commit-config.yaml` with the pinned Gitleaks hook; verify in a scratch clone that it stops a commit with a fake token, redacts it, and allows a clean commit
 - [ ] 2.2 Document the check, the hook and how to handle a finding in `CONTRIBUTING.md`; verify the documented install commands work as written in a scratch clone
 
-## 3. Pull request and ruleset
+## 3. Change workflow
 
-- [ ] 3.1 Update `ROADMAP.md`: set `add-secret-scanning` to Done, and correct its entry to include the local hook; verify no other entry changes
-- [ ] 3.2 Check license compliance: each original file this change modifies has exactly one change notice, in the form the License section of `CONTRIBUTING.md` gives, and `LICENSE`, `NOTICE` and every original copyright header are unchanged; verify with the command in that section
-- [ ] 3.3 Push the implementation to the pull request that holds this proposal, and update its description; verify `secret-scan` runs and passes, and that `archive-check` fails only because this change is still active
-- [ ] 3.4 Add `secret-scan` to the required status checks in the "Default Branch Rules" ruleset; verify `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists both checks and that the other rules are unchanged
+- [ ] 3.1 Update the change workflow in `CONTRIBUTING.md` and the first `tasks` rule in `openspec/config.yaml`, so that a pull request is opened with the proposal alone and the implementation is pushed to it after approval; verify the two describe the same steps, and that `openspec instructions tasks` returns the updated rule
+
+## 4. Pull request and ruleset
+
+- [ ] 4.1 Update `ROADMAP.md`: set `add-secret-scanning` to Done, and correct its entry to include the local hook; verify no other entry changes
+- [ ] 4.2 Check license compliance: each original file this change modifies has exactly one change notice, in the form the License section of `CONTRIBUTING.md` gives, and `LICENSE`, `NOTICE` and every original copyright header are unchanged; verify with the command in that section
+- [ ] 4.3 Push the implementation to the pull request that holds this proposal, and update its description; verify `secret-scan` runs and passes, and that `archive-check` fails only because this change is still active
+- [ ] 4.4 Add `secret-scan` to the required status checks in the "Default Branch Rules" ruleset; verify `gh api repos/dwolaver/Infinite-File-Curtailer/rules/branches/master` lists both checks and that the other rules are unchanged
 
 ## Workflow follow-up
 

@@ -41,6 +41,8 @@ Every decision marked "tested" was tried with Gitleaks 8.30.1 in a scratch clone
 
 - **The failing case is tested locally, not on the pull request.** The workflow's own script is run in a scratch clone. Pushing even a fake token would put it in public history.
 
+- **One pull request holds the proposal and then its implementation.** Two pull requests per change would merge a proposal before its change is done, which `archive-check` exists to prevent. With one, the check keeps it from merging until the change is implemented and archived.
+
 ## Risks / Trade-offs
 
 - [A new Gitleaks version flags something in old history and blocks every pull request] → Versions are pinned, so this can only happen in the pull request that updates Gitleaks.

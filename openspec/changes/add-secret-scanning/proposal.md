@@ -12,6 +12,7 @@ A scan of the full history on every branch, made for this proposal, found no sec
 - Require `secret-scan` in the "Default Branch Rules" ruleset, after its first run.
 - Add an optional pre-commit hook that runs Gitleaks on staged changes, so that a secret is caught before it leaves the contributor's machine.
 - Document in `CONTRIBUTING.md` how to install the hook, and what to do when either one finds something.
+- Update the change workflow in `CONTRIBUTING.md` and the matching `tasks` rule in `openspec/config.yaml`: a pull request is opened with the proposal alone, and the implementation is pushed to it after the proposal is approved. This is unrelated to scanning, and is included here because this pull request is the first to work that way.
 
 Out of scope:
 - Other pre-commit hooks, such as formatting or linting.
@@ -30,7 +31,7 @@ None. The requirements in `continuous-integration` don't change.
 ## Impact
 
 - New: `.github/workflows/secret-scan.yml` and `.pre-commit-config.yaml`.
-- Updated: `CONTRIBUTING.md`, which already has its change notice, and `ROADMAP.md`.
+- Updated: `CONTRIBUTING.md`, which already has its change notice, `openspec/config.yaml` and `ROADMAP.md`.
 - Repository setting: a second required status check in the ruleset.
 - Contributors who want the hook need [pre-commit](https://pre-commit.com). Nobody is required to install it.
 - No source code, build files or program behavior change, and nothing is added to what is built or installed.
