@@ -1,5 +1,7 @@
 # Infinite-File-Curtailer - a program that reads stdin and writes to a fixed size file.
 
+*Modified by dwolaver. See the git history for changes.*
+
 Requires Linux 3.15+ and a filesystem that supports the FALLOC_FL_COLLAPSE_RANGE flag for fallocate.  This is currently ext4 and XFS.  Hopefully more in the future...
 
 ----
@@ -66,3 +68,6 @@ logrotate mitigates runaway files... curtail prevents them.
 logrotate requires sysadmin... curtail does not.
 logrotate creates multiple files...  curtail only one.
 
+## Roadmap
+
+Planned changes are listed in the [roadmap](ROADMAP.md).

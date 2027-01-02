@@ -34,6 +34,13 @@ rules:
       Include a tracked task that updates the change's entry in ROADMAP.md: set
       its status to Done, and correct its scope or dependencies if they changed.
       If the change isn't on the roadmap, the task says so.
+    - >-
+      Include a tracked task that checks change notices: every original file
+      the change modifies has exactly one, in the form that the License section
+      of CONTRIBUTING.md gives.
+    - >-
+      Include in that task a check that LICENSE, NOTICE and every original
+      copyright header are unchanged, including in files that were moved.
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.

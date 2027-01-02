@@ -16,6 +16,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/* Modified by dwolaver. See the git history for changes. */
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -62,7 +64,7 @@ typedef struct {
 } crtl_global_t;
 
 const char *argp_program_version     =  "curtail " LOGR_VERSION;
-const char *argp_program_bug_address = "<david_wolaver@cable.comcast.com>";
+const char *argp_program_bug_address = "<https://github.com/dwolaver/Infinite-File-Curtailer/issues>";
 
 static char doc[] = "curtail -- a program that reads stdin and writes to a fixed size file";
 
