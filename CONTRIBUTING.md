@@ -29,6 +29,17 @@ cmake -B build -DCMAKE_C_FLAGS=-Werror
 cmake --build build
 ```
 
+### Source layout
+
+| Directory | Contents |
+|---|---|
+| `include/` | The public header, which is installed |
+| `src/common/` | Code that the program and the library each compile, and its private header |
+| `src/lib/` | The library |
+| `src/cli/` | The command line program, which doesn't use the library |
+
+Use `git log --follow` to see a file's history from before it was moved here.
+
 ### Secrets
 
 Never commit a password, key or token. The `secret-scan` check runs [Gitleaks](https://github.com/gitleaks/gitleaks) on every pull request, and must pass before it can be merged. It covers every commit, including ones whose content was removed later.
