@@ -2,7 +2,7 @@
 
 ## 1. Required check
 
-- [ ] 1.1 Add `.github/workflows/secret-scan.yml` as described in design.md; verify it parses as YAML, and that its scripts, run locally in a scratch clone with a generated fake token, give the specified result for no secret, an added secret, an added and removed secret, a secret in a merge commit, a secret on an unrelated branch, and a wrong hash, without printing the token
+- [ ] 1.1 Add `.github/workflows/secret-scan.yml` as described in design.md; verify it parses as YAML, and that its scripts, run locally in a scratch clone with a generated fake token, give the specified result for no secret, an added secret, an added and removed secret, a secret in a merge commit, a secret on an unrelated branch, a shallow checkout, each documented way of allowing a false positive before and after a squash merge, and a wrong hash, without printing the token
 
 ## 2. Local hook
 

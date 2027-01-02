@@ -35,6 +35,20 @@ A required check SHALL scan every pull request targeting `master` for secrets, c
 - **WHEN** another branch contains a secret and the pull request does not
 - **THEN** the check passes for that pull request
 
+#### Scenario: Incomplete history
+
+- **WHEN** the check runs without the full history available
+- **THEN** it fails, and does not report that no secrets were found
+
+### Requirement: Allow reviewed false positives
+
+The repository SHALL allow a specific finding to be marked as not a secret, in a way that is visible in the pull request's changes. The exception SHALL keep working after the pull request is squash merged.
+
+#### Scenario: False positive is marked
+
+- **WHEN** a finding is marked as a false positive in the documented way
+- **THEN** the check passes on that pull request, and on later ones after it is squash merged
+
 ### Requirement: Keep secrets out of the scan output
 
 The check and the hook SHALL report the file, line and type of each secret they find, and SHALL NOT print its value.
